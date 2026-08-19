@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Belle's Pantry — Southern Louisiana culinary items & gifts, curated with care in Lafayette, Louisiana.">
+<meta name="theme-color" content="#FAF7F0">
+<title>Belle's Pantry | Southern Culinary Items &amp; Gifts — Lafayette, Louisiana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ivory:#FAF7F0; --cream:#F3EDE0; --paper:#FFFDF7;
+  --ink:#3E372C; --ink-soft:#6E6554; --ink-faint:#8F8674;
+  --sage:#7C8364; --sage-deep:#59604A; --sage-ink:#454B38;
+  --taupe:#A99680; --brown:#6E5A41;
+  --gold:#B08D3E; --gold-soft:#C9AE6F; --champagne:#E7D9B8;
+  --line:rgba(110,90,65,.16); --line-soft:rgba(110,90,65,.10);
+  --hdrH:88px;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--ivory);
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
+::selection{background:#D8C48C;color:#3A342B}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:#C6B79B;border-radius:8px;border:2px solid var(--cream)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:fixed;left:-999px;top:10px;z-index:300;background:var(--ink);color:var(--ivory);padding:.7rem 1.2rem;font-size:.8rem}
+.skip:focus{left:10px}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");}
+
+/* ============ UTILITIES ============ */
+.container{width:min(1200px,92%);margin-inline:auto}
+.sec{padding:clamp(4.5rem,9vw,7.5rem) 0;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-size:.7rem;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+}
+.kicker::before{content:'';width:30px;height:1px;background:var(--gold);opacity:.7}
+.kicker.center::after{content:'';width:30px;height:1px;background:var(--gold);opacity:.7}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1.14;color:var(--ink);margin-top:1rem}
+.h2 em{font-style:italic;color:var(--sage-deep)}
+.lead{color:var(--ink-soft);font-size:1.02rem;font-weight:300;max-width:56ch}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem;margin-bottom:clamp(2.6rem,5vw,4rem)}
+.sec-head .note{color:var(--ink-faint);font-size:.85rem;letter-spacing:.06em;font-style:italic;font-family:var(--serif);font-size:1.05rem;padding-bottom:.4rem}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px}
+.orn::before,.orn::after{content:'';height:1px;width:58px}
+.orn::before{background:linear-gradient(90deg,transparent,rgba(176,141,62,.75))}
+.orn::after{background:linear-gradient(90deg,rgba(176,141,62,.75),transparent)}
+.dia{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);flex:none}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.8rem;
+  padding:1.05rem 2.1rem;border:1px solid transparent;border-radius:2px;
+  font-size:.74rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  transition:all .4s var(--ease);cursor:pointer;white-space:nowrap;
+}
+.btn svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn-solid{background:var(--sage-deep);color:#F5F1E4;box-shadow:0 14px 26px -18px rgba(70,80,55,.65)}
+.btn-solid:hover{background:var(--sage-ink);transform:translateY(-2px)}
+.btn-cream{background:var(--ivory);color:var(--ink);box-shadow:0 14px 26px -16px rgba(0,0,0,.4)}
+.btn-cream:hover{background:#fff;transform:translateY(-2px)}
+.btn-outline-cream{border-color:rgba(250,247,240,.65);color:var(--ivory)}
+.btn-outline-cream:hover{background:rgba(250,247,240,.14)}
+.btn-sm{padding:.78rem 1.5rem;font-size:.68rem}
+.tlink{
+  display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  background-image:linear-gradient(var(--gold),var(--gold));background-repeat:no-repeat;
+  background-size:0% 1px;background-position:0 100%;padding-bottom:4px;transition:background-size .45s var(--ease),color .3s;
+}
+.tlink:hover{background-size:100% 1px;color:var(--brown)}
+.tlink svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.tlink:hover svg{transform:translateX(4px)}
+
+/* ============ HEADER ============ */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .45s ease,box-shadow .45s ease,border-color .45s ease}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:var(--hdrH)}
+.hdr.solid{background:rgba(250,247,240,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 14px 30px -24px rgba(80,62,40,.35)}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:62px;width:auto;max-width:210px;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(30,22,12,.18))}
+.hdr:not(.solid) .logo img{background:rgba(252,249,242,.92);border:1px solid rgba(176,141,62,.3);border-radius:10px;padding:3px}
+.logo-word{display:none;font-family:var(--serif);font-size:1.7rem;font-weight:600;letter-spacing:.02em;color:var(--sage-deep)}
+.nav{display:flex;align-items:center;gap:clamp(1.4rem,2.4vw,2.4rem)}
+.nav-link{
+  position:relative;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  padding:.45rem 0;transition:color .3s;
+}
+.nav-link::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.hdr .nav-link,.hdr .hdr-cta{color:#F4EFE3}
+.hdr.solid .nav-link{color:var(--ink)}
+.hdr.solid .nav-link.active,.hdr .nav-link.active{color:var(--gold-soft)}
+.hdr.solid .nav-link.active{color:var(--gold)}
+.hdr-cta{flex:none}
+.hdr.solid .hdr-cta{background:var(--sage-deep);color:#F5F1E4}
+.burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;align-items:center;position:relative;z-index:130}
+.burger span{display:block;width:24px;height:1.6px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s,background .3s}
+.hdr:not(.solid) .burger span{background:#F4EFE3}
+.hdr.solid .burger span{background:var(--ink)}
+body.nav-open .burger span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+body.nav-open .burger span:nth-child(2){opacity:0}
+body.nav-open .burger span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+
+/* Drawer */
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,90vw);z-index:120;
+  background:var(--ivory);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .55s var(--ease);
+  display:flex;flex-direction:column;padding:1.6rem 2.2rem 2.4rem;overflow-y:auto;
+}
+.drawer.open{transform:translateX(0)}
+.d-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.d-head img{height:54px;object-fit:contain}
+.d-close{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:.3s}
+.d-close:hover{background:var(--cream)}
+.d-close svg{width:16px;height:16px}
+.d-nav{display:flex;flex-direction:column;gap:.2rem;margin-top:auto;margin-bottom:auto}
+.d-link{
+  display:flex;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line-soft);
+  font-family:var(--serif);font-size:1.7rem;font-weight:500;color:var(--ink);
+  opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s var(--ease),color .3s;
+}
+.d-link small{font-family:var(--sans);font-size:.65rem;letter-spacing:.3em;color:var(--gold)}
+.d-link:hover,.d-link.active{color:var(--sage-deep)}
+.drawer.open .d-link{opacity:1;transform:none}
+.drawer.open .d-link:nth-child(1){transition-delay:.15s}
+.drawer.open .d-link:nth-child(2){transition-delay:.21s}
+.drawer.open .d-link:nth-child(3){transition-delay:.27s}
+.drawer.open .d-link:nth-child(4){transition-delay:.33s}
+.drawer.open .d-link:nth-child(5){transition-delay:.39s}
+.d-foot{display:flex;flex-direction:column;gap:1.4rem;padding-top:2rem}
+.d-note{font-family:var(--serif);font-style:italic;color:var(--ink-faint);font-size:1rem}
+.scrim{position:fixed;inset:0;z-index:110;background:rgba(38,31,20,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ============ PAGES & HEROES ============ */
+.page{display:none}
+.page.active{display:block;animation:pageIn .8s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-home{min-height:100vh;min-height:100svh;color:#F5F0E3}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{width:100%;height:118%;object-fit:cover;filter:saturate(.94) sepia(.06)}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(37,29,19,.48) 0%,rgba(37,29,19,.18) 42%,rgba(37,29,19,.66) 100%)}
+.hero-core{position:relative;z-index:2;padding:calc(var(--hdrH) + 2.5rem) 1.5rem 7rem;max-width:860px}
+.hero-kicker{display:inline-flex;align-items:center;gap:1.1rem;font-size:.72rem;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--champagne)}
+.hero-kicker::before,.hero-kicker::after{content:'';width:44px;height:1px;background:rgba(201,174,111,.85)}
+.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,7vw,5.1rem);line-height:1.06;margin:1.6rem 0 1.4rem;color:#FBF8F0;text-wrap:balance}
+.hero-title em{font-style:italic;color:var(--champagne)}
+.hero-sub{font-weight:300;font-size:clamp(.98rem,1.4vw,1.12rem);letter-spacing:.04em;color:rgba(248,243,230,.9);max-width:54ch;margin:0 auto 2.6rem}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cue{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:rgba(246,241,229,.85)}
+.cue span{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase}
+.cue i{width:1px;height:52px;background:rgba(246,241,229,.35);position:relative;overflow:hidden}
+.cue i::after{content:'';position:absolute;left:0;top:-14px;width:1px;height:14px;background:var(--champagne);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{top:-14px}70%,100%{top:56px}}
+.seal{position:absolute;right:5.5vw;bottom:9vh;z-index:2;width:126px;height:126px}
+.seal svg{width:100%;height:100%;animation:spin 32s linear infinite}
+.seal text{font-family:var(--sans);font-size:9.6px;letter-spacing:2.6px;fill:#EDE4CE;font-weight:500}
+.seal-c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--champagne)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.page-hero{min-height:56vh;min-height:56svh;align-items:flex-end;text-align:left;color:#F5F0E3;margin-top:var(--hdrH)}
+.page-hero .hero-media img{height:112%}
+.page-hero::after{background:linear-gradient(180deg,rgba(37,29,19,.38) 0%,rgba(37,29,19,.22) 45%,rgba(37,29,19,.7) 100%)}
+.ph-core{position:relative;z-index:2;width:min(1200px,92%);margin-inline:auto;padding-bottom:clamp(2.6rem,5vh,4rem)}
+.ph-kicker{display:inline-flex;align-items:center;gap:.9rem;font-size:.68rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--champagne)}
+.ph-kicker::before{content:'';width:34px;height:1px;background:rgba(201,174,111,.85)}
+.ph-title{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.08;margin:.9rem 0 .8rem;color:#FBF8F0}
+.ph-title em{font-style:italic;color:var(--champagne)}
+.ph-sub{font-weight:300;color:rgba(248,243,230,.88);max-width:52ch;font-size:1.02rem}
+
+/* ============ HOME ============ */
+/* Intro */
+.intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(3rem,7vw,6rem);align-items:center}
+.collage{position:relative;padding:0 3.2rem 3.6rem 0}
+.collage-main{position:relative;overflow:hidden;aspect-ratio:4/4.6}
+.collage-main img,.collage-sub img{width:100%;height:100%;object-fit:cover}
+.collage-main::before{content:'';position:absolute;inset:0;border:1px solid rgba(176,141,62,.5);transform:translate(16px,16px);pointer-events:none;z-index:2;transition:transform .8s var(--ease)}
+.collage:hover .collage-main::before{transform:translate(10px,10px)}
+.collage-sub{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1/1.05;overflow:hidden;border:8px solid var(--ivory);box-shadow:0 30px 50px -30px rgba(70,52,30,.45);z-index:3}
+.collage-badge{position:absolute;left:-14px;top:2rem;z-index:4;background:var(--sage-deep);color:#F2EDDE;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;padding:.65rem 1.1rem;display:flex;align-items:center;gap:.6rem}
+.collage-badge i{width:6px;height:6px;background:var(--gold-soft);transform:rotate(45deg)}
+.intro-copy .lead{margin:1.6rem 0 1.2rem}
+.intro-sign{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--sage-deep);margin:1.6rem 0 1.8rem}
+.intro-sign small{display:block;font-family:var(--sans);font-style:normal;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:.35rem}
+
+/* Featured cards */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,2.2rem)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:transform .55s var(--ease),box-shadow .55s var(--ease);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:0 36px 55px -38px rgba(80,60,35,.45)}
+.card-media{overflow:hidden;aspect-ratio:4/3.4}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-body{padding:1.9rem 1.9rem 2rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card-cat{font-size:.66rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.card-title{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.2}
+.card-text{color:var(--ink-soft);font-size:.94rem;font-weight:300;flex:1}
+.card-link{margin-top:.6rem}
+
+/* Category tiles */
+.tiles-4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.6rem)}
+.tile{position:relative;overflow:hidden;height:400px;border-radius:3px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,30,20,.08) 40%,rgba(38,30,20,.62))}
+.tile:hover img{transform:scale(1.08)}
+.tile-plate{position:absolute;left:16px;bottom:16px;right:16px;z-index:2;background:rgba(250,247,240,.94);border-left:2px solid var(--gold);padding:.95rem 1.15rem;display:flex;align-items:baseline;gap:.85rem;transition:transform .5s var(--ease)}
+.tile:hover .tile-plate{transform:translateY(-4px)}
+.tile-num{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold)}
+.tile-name{font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+
+/* Quote band */
+.band{position:relative;padding:clamp(6rem,14vh,9.5rem) 0;text-align:center;color:#F6F1E3;overflow:hidden}
+.band .hero-media img{height:124%;filter:saturate(.9) sepia(.08)}
+.band::after{content:'';position:absolute;inset:0;background:rgba(35,28,18,.58)}
+.band-in{position:relative;z-index:2;max-width:860px;margin-inline:auto;padding:0 1.5rem}
+.band-quote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.25;text-wrap:balance}
+.band-cite{display:inline-flex;align-items:center;gap:1rem;margin-top:1.8rem;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--champagne)}
+.band-cite::before,.band-cite::after{content:'';width:38px;height:1px;background:rgba(201,174,111,.7)}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.9rem,1.8vw,1.3rem)}
+.g-item{position:relative;overflow:hidden;border-radius:3px;cursor:zoom-in;height:350px}
+.g-a,.g-d{grid-column:span 7}
+.g-b,.g-c{grid-column:span 5}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.g-item:hover img{transform:scale(1.07)}
+.g-cap{position:absolute;left:14px;bottom:14px;background:rgba(250,247,240,.93);border-left:2px solid var(--gold);padding:.5rem 1rem;font-size:.66rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--brown)}
+.g-hint{margin-top:1.4rem;text-align:center;color:var(--ink-faint);font-family:var(--serif);font-style:italic;font-size:1rem}
+
+/* Values */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,3.4rem)}
+.value{text-align:center;padding:0 .6rem}
+.value + .value{border-left:1px solid var(--line)}
+.vicon{width:66px;height:66px;margin:0 auto 1.5rem;border:1px solid rgba(176,141,62,.45);border-radius:50%;display:grid;place-items:center;color:var(--gold);transition:all .5s var(--ease)}
+.value:hover .vicon{background:var(--cream);transform:translateY(-4px)}
+.vicon svg{width:27px;height:27px}
+.value h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:.7rem}
+.value p{color:var(--ink-soft);font-size:.93rem;font-weight:300;max-width:30ch;margin-inline:auto}
+
+/* CTA band */
+.cta-band{position:relative;background:linear-gradient(155deg,#5D644E,#484F3A);color:#F1ECDD;text-align:center;padding:clamp(4.6rem,9vw,7.2rem) 0;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:-30%;left:-10%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(233,218,183,.13),transparent);pointer-events:none}
+.cta-band .dia{border-color:rgba(201,174,111,.8)}
+.cta-band .orn::before{background:linear-gradient(90deg,transparent,rgba(201,174,111,.7))}
+.cta-band .orn::after{background:linear-gradient(90deg,rgba(201,174,111,.7),transparent)}
+.cta-band h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.15;margin:1.5rem 0 1rem}
+.cta-band h2 em{font-style:italic;color:var(--champagne)}
+.cta-band p{color:rgba(242,237,222,.82);font-weight:300;max-width:52ch;margin:0 auto 2.4rem}
+.cta-band .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-band .cta-tel{display:inline-block;margin-top:1.8rem;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--champagne);border-bottom:1px solid rgba(201,174,111,.5);padding-bottom:2px}
+
+/* Location */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.6rem,6vw,5rem);align-items:center}
+.loc-row{display:flex;gap:1.15rem;align-items:flex-start;padding:1.15rem 0;border-bottom:1px solid var(--line-soft)}
+.loc-row:first-of-type{border-top:1px solid var(--line-soft)}
+.loc-ic{flex:none;width:42px;height:42px;border:1px solid rgba(176,141,62,.4);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.loc-ic svg{width:17px;height:17px}
+.loc-row h4{font-size:.68rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brown);margin-bottom:.2rem}
+.loc-row p{font-size:.93rem;color:var(--ink-soft);font-weight:300}
+.loc-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.map-frame{background:var(--paper);border:1px solid var(--line);padding:10px;box-shadow:0 26px 44px -34px rgba(80,60,35,.5);border-radius:3px}
+.map-frame iframe{width:100%;border:0;display:block;filter:grayscale(.28) sepia(.14) contrast(1.02);border-radius:2px}
+.map-sm iframe{height:290px}
+.map-cap{margin-top:.9rem;text-align:center;font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ============ ABOUT ============ */
+.story-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(3rem,7vw,6rem);align-items:center}
+.story-copy p{color:var(--ink-soft);font-weight:300;margin-bottom:1.3rem;font-size:1.02rem}
+.story-copy p:first-of-type{color:var(--ink);font-size:1.1rem}
+.story-copy .dropcap::first-letter{
+  font-family:var(--serif);font-weight:600;font-size:4.4em;float:left;line-height:.78;
+  padding:.08em .14em 0 0;color:var(--sage-deep);
+}
+.quote-cream{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:clamp(4rem,8vw,6rem) 0}
+.quote-cream blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,3.8vw,2.7rem);color:var(--ink);max-width:22ch;margin:1.6rem auto 0;line-height:1.3;text-wrap:balance}
+.quote-cream cite{display:block;margin-top:1.4rem;font-style:normal;font-size:.68rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.vals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.6rem,3vw,2.6rem)}
+.vals-grid .value{text-align:left;padding:0}
+.vals-grid .vicon{margin:0 0 1.3rem}
+.vals-grid .value + .value{border-left:1px solid var(--line);padding-left:clamp(1.2rem,2.4vw,2.2rem)}
+.vals-grid .value p{margin:0}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.6rem)}
+.trip figure{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/3.4}
+.trip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.trip figure:hover img{transform:scale(1.07)}
+.trip figcaption{position:absolute;left:12px;bottom:12px;background:rgba(250,247,240,.93);border-left:2px solid var(--gold);padding:.45rem .95rem;font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--brown)}
+
+/* ============ SERVICES ============ */
+.offers{display:flex;flex-direction:column;gap:clamp(4rem,8vw,6.5rem)}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.6rem,6vw,5.5rem);align-items:center}
+.offer:nth-child(even) .offer-media{order:2}
+.offer-media{position:relative}
+.offer-media .im{overflow:hidden;border-radius:3px;aspect-ratio:4/3.3}
+.offer-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.offer:hover .offer-media img{transform:scale(1.06)}
+.offer-media::before{content:'';position:absolute;inset:0;border:1px solid rgba(176,141,62,.5);border-radius:3px;transform:translate(14px,14px);pointer-events:none;z-index:-0;transition:transform .8s var(--ease)}
+.offer:hover .offer-media::before{transform:translate(8px,8px)}
+.offer-num{position:absolute;top:-1.6rem;left:-.4rem;font-family:var(--serif);font-style:italic;font-size:clamp(3.2rem,5vw,4.6rem);font-weight:500;color:var(--gold);line-height:1;z-index:2;text-shadow:0 2px 14px rgba(250,247,240,.9)}
+.offer-copy h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.3rem);margin:.9rem 0 1rem;line-height:1.15}
+.offer-copy h3 em{font-style:italic;color:var(--sage-deep)}
+.offer-copy>p{color:var(--ink-soft);font-weight:300;font-size:1rem;margin-bottom:1.5rem;max-width:52ch}
+.offer-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.9rem}
+.offer-list li{display:flex;align-items:center;gap:.95rem;font-size:.95rem;color:var(--ink-soft)}
+.ck{flex:none;width:24px;height:24px;border:1px solid rgba(176,141,62,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.ck svg{width:11px;height:11px}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,2.2rem)}
+
+/* ============ FAQ / NEWS ============ */
+.faq-wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(3rem,6vw,5rem);align-items:start}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;text-align:left;padding:1.5rem .2rem;transition:color .3s}
+.faq-q span{font-family:var(--serif);font-weight:500;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.3;color:var(--ink);transition:color .3s}
+.faq-q:hover span{color:var(--sage-deep)}
+.faq-icon{flex:none;width:34px;height:34px;border:1px solid rgba(176,141,62,.5);border-radius:50%;display:grid;place-items:center;color:var(--gold);transition:transform .5s var(--ease),background .3s}
+.faq-icon svg{width:14px;height:14px}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--cream)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden}
+.faq-a-in p{padding:0 .2rem 1.7rem;color:var(--ink-soft);font-weight:300;font-size:.97rem;max-width:56ch}
+.faq-side{position:sticky;top:calc(var(--hdrH) + 28px)}
+.faq-side .im{overflow:hidden;border-radius:3px;aspect-ratio:4/4.6}
+.faq-side img{width:100%;height:100%;object-fit:cover}
+.faq-side .chip{position:relative;background:var(--paper);border:1px solid var(--line);padding:1.5rem 1.7rem;margin:-2.6rem 2rem 0;position:relative;z-index:2;box-shadow:0 22px 40px -30px rgba(80,60,35,.4)}
+.faq-side .chip p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,2.2rem)}
+.news-tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(250,247,240,.94);border-left:2px solid var(--gold);padding:.4rem .9rem;font-size:.62rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--brown)}
+.news-card .card-media{position:relative}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2.8rem,6vw,5rem);align-items:start}
+.cform{background:var(--paper);border:1px solid var(--line);padding:clamp(1.8rem,4vw,3rem);border-radius:3px;box-shadow:0 26px 50px -40px rgba(80,60,35,.4)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.field{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.3rem}
+.field label{font-size:.66rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--brown)}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:.95rem;color:var(--ink);background:var(--ivory);
+  border:1px solid var(--line);border-radius:2px;padding:.95rem 1.1rem;transition:border-color .3s,box-shadow .3s;width:100%;
+}
+.field textarea{resize:vertical;min-height:140px}
+.field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23B08D3E' stroke-width='1.5'/></svg>");
+  background-repeat:no-repeat;background-position:right 1.1rem center;padding-right:2.6rem;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,62,.14)}
+.field input::placeholder,.field textarea::placeholder{color:#B4AB98;font-weight:300}
+.f-note{font-size:.82rem;color:var(--ink-faint);font-weight:300;margin:.2rem 0 1.6rem}
+.form-ok{display:none;text-align:center;padding:2.5rem 1rem}
+.form-ok.show{display:block;animation:pageIn .7s var(--ease)}
+.ok-ic{width:64px;height:64px;margin:0 auto 1.4rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.ok-ic svg{width:26px;height:26px}
+.form-ok h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;margin-bottom:.5rem}
+.form-ok p{color:var(--ink-soft);font-weight:300;max-width:40ch;margin:0 auto 1.6rem}
+.c-side{display:flex;flex-direction:column;gap:1.1rem}
+.info-card{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:1.4rem 1.6rem;display:flex;gap:1.15rem;align-items:flex-start;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 24px 40px -32px rgba(80,60,35,.4)}
+.info-card .loc-ic{margin-top:.15rem}
+.info-card h4{font-size:.66rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brown);margin-bottom:.25rem}
+.info-card p{font-size:.94rem;color:var(--ink-soft);font-weight:300}
+.info-card a{border-bottom:1px solid rgba(176,141,62,.4);transition:color .3s}
+.info-card a:hover{color:var(--gold)}
+.socials{display:flex;gap:.8rem;padding-top:.6rem}
+.soc{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--brown);transition:all .4s var(--ease)}
+.soc:hover{background:var(--sage-deep);border-color:var(--sage-deep);color:#F2EDDE;transform:translateY(-3px)}
+.soc svg{width:16px;height:16px}
+.soc-note{font-family:var(--serif);font-style:italic;color:var(--ink-faint);font-size:1rem}
+.map-lg iframe{height:360px}
+
+/* ============ FOOTER ============ */
+.footer{position:relative;background:#37342A;color:#D8D2C2;overflow:hidden}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,174,111,.65),transparent)}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.2fr;gap:clamp(2.4rem,4.5vw,4rem);padding:clamp(3.8rem,7vw,5.5rem) 0 3rem}
+.f-logo img{height:74px;width:auto;max-width:230px;object-fit:contain;background:rgba(250,247,240,.94);border:1px solid rgba(176,141,62,.35);border-radius:10px;padding:4px;margin-bottom:1.5rem}
+.f-desc{font-weight:300;font-size:.93rem;color:rgba(216,210,194,.82);max-width:34ch;margin-bottom:1.6rem}
+.footer .socials{padding-top:0}
+.footer .soc{border-color:rgba(216,210,194,.3);color:#D8D2C2}
+.footer .soc:hover{background:rgba(250,247,240,.1);border-color:var(--gold-soft);color:var(--champagne)}
+.f-col h4{font-size:.68rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:1.5rem}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.f-col ul a{font-size:.93rem;font-weight:300;color:rgba(216,210,194,.85);transition:color .3s,padding-left .35s var(--ease);display:inline-block}
+.f-col ul a:hover{color:var(--champagne);padding-left:6px}
+.f-contact li{display:flex;gap:.85rem;align-items:flex-start;font-size:.92rem;font-weight:300;color:rgba(216,210,194,.85)}
+.f-contact svg{width:15px;height:15px;flex:none;margin-top:.35rem;color:var(--gold-soft)}
+.f-contact a{border-bottom:1px solid rgba(201,174,111,.35)}
+.f-contact a:hover{color:var(--champagne)}
+.f-cta{background:rgba(250,247,240,.05);border:1px solid rgba(201,174,111,.3);border-radius:3px;padding:1.8rem 1.7rem}
+.f-cta p{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#EDE6D4;line-height:1.35;margin-bottom:1.3rem}
+.f-cta .btn{width:100%}
+.f-bottom{border-top:1px solid rgba(216,210,194,.16);padding:1.6rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.f-bottom p{font-size:.78rem;font-weight:300;letter-spacing:.06em;color:rgba(216,210,194,.6)}
+.f-bottom .mini-nav{display:flex;gap:1.6rem}
+.f-bottom .mini-nav a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(216,210,194,.6);transition:color .3s}
+.f-bottom .mini-nav a:hover{color:var(--champagne)}
+
+/* ============ LIGHTBOX / TOTOP ============ */
+.lb{position:fixed;inset:0;z-index:250;background:rgba(32,26,17,.9);backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.show{opacity:1;pointer-events:auto}
+.lb figure{max-width:min(92vw,1000px);max-height:88vh;display:flex;flex-direction:column;gap:1rem}
+.lb-img{max-width:100%;max-height:78vh;object-fit:contain;border:1px solid rgba(201,174,111,.3)}
+.lb-cap{text-align:center;color:var(--champagne);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase}
+.lb-close{position:absolute;top:22px;right:26px;width:48px;height:48px;border:1px solid rgba(216,210,194,.4);border-radius:50%;display:grid;place-items:center;color:#EDE6D4;transition:.3s}
+.lb-close:hover{background:rgba(250,247,240,.12);transform:rotate(90deg)}
+.lb-close svg{width:18px;height:18px}
+.toTop{position:fixed;right:24px;bottom:24px;z-index:100;width:48px;height:48px;border-radius:50%;background:var(--ivory);border:1px solid var(--line);color:var(--brown);display:grid;place-items:center;box-shadow:0 16px 30px -18px rgba(80,60,35,.5);opacity:0;transform:translateY(16px);pointer-events:none;transition:all .45s var(--ease)}
+.toTop.show{opacity:1;transform:none;pointer-events:auto}
+.toTop:hover{background:var(--sage-deep);color:#F2EDDE;border-color:var(--sage-deep)}
+.toTop svg{width:16px;height:16px;transform:rotate(-90deg)}
+
+/* ============ REVEALS ============ */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-media{overflow:hidden}
+.rv-media img{transform:scale(1.1);transition:transform 1.4s var(--ease);transition-delay:var(--d,0s)}
+.rv-media.in img{transform:scale(1)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .tiles-4{grid-template-columns:repeat(2,1fr)}
+  .tile{height:330px}
+  .vals-grid{grid-template-columns:repeat(2,1fr);row-gap:2.6rem}
+  .vals-grid .value:nth-child(3){border-left:1px solid var(--line);padding-left:clamp(1.2rem,2.4vw,2.2rem)}
+}
+@media (max-width:960px){
+  :root{--hdrH:74px}
+  .nav,.hdr-cta{display:none}
+  .burger{display:flex}
+  .logo img{height:56px}
+  .hdr:not(.solid) .logo img{height:52px}
+  .intro-grid,.story-grid{grid-template-columns:1fr}
+  .collage{max-width:560px;margin-inline:auto}
+  .cards-3,.mini-cards,.news-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .offer,.faq-wrap,.contact-grid,.loc-grid{grid-template-columns:1fr}
+  .offer:nth-child(even) .offer-media{order:0}
+  .faq-side{position:static;max-width:560px}
+  .faq-side .im{aspect-ratio:4/3}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  .g-a,.g-b,.g-c,.g-d{grid-column:span 6}
+  .g-item{height:290px}
+  .trip{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .trip figure{aspect-ratio:16/9}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .values{grid-template-columns:1fr;max-width:480px;margin-inline:auto}
+  .value+.value{border-left:0;padding-left:0}
+}
+@media (max-width:620px){
+  :root{--hdrH:66px}
+  .hero-cta,.cta-row,.loc-cta{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .seal{display:none}
+  .tiles-4{grid-template-columns:1fr}
+  .tile{height:270px}
+  .g-a,.g-b,.g-c,.g-d{grid-column:span 12}
+  .g-item{height:240px}
+  .vals-grid{grid-template-columns:1fr}
+  .vals-grid .value{border-left:0!important;padding-left:0!important}
+  .f-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .offer-num{top:-1.2rem;left:.4rem}
+  .page-hero{min-height:52vh}
+  .map-sm iframe,.map-lg iframe{height:250px}
+  .f-bottom{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .rv-media img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#app">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- SVG ICON SET -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5S5.2 15.8 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.5-6.8 11.2-6.8 11.2z"/><circle cx="12" cy="10.2" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.7v2.8a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.6 4.6 1.9 1.9 0 0 1 4.5 2.5h2.8a1.9 1.9 0 0 1 1.9 1.6c.12.9.34 1.8.66 2.6a1.9 1.9 0 0 1-.43 2L8 10a15.2 15.2 0 0 0 5.9 5.9l1.3-1.4a1.9 1.9 0 0 1 2-.43c.85.32 1.72.54 2.6.66a1.9 1.9 0 0 1 1.7 1.97z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="1.6"/><path d="M3.4 6.4 12 13l8.6-6.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.6 4.6L19.5 6.7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2S3.6 15.4 3.6 9.6a4.8 4.8 0 0 1 8.4-3.1 4.8 4.8 0 0 1 8.4 3.1c0 5.8-8.4 10.6-8.4 10.6z"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l6.8 8.4L12 20.4 5.2 12z"/><path d="M8.8 12h6.4"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 8 9h2.2L6 15h2.6L5 20.4h14L15.4 15H18l-4.2-6H16z"/><path d="M12 20.4v2.2"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9h11.5v5.2a4.6 4.6 0 0 1-4.6 4.6H9.1a4.6 4.6 0 0 1-4.6-4.6z"/><path d="M16 10.2h1.9a2.35 2.35 0 0 1 0 4.7H16"/><path d="M8.4 3.4v2.2M12.2 3.4v2.2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="9.4" width="16.4" height="3.6"/><path d="M5.2 13.4v6.2c0 .7.6 1.3 1.3 1.3h11c.7 0 1.3-.6 1.3-1.3v-6.2"/><path d="M12 9.4v11.5"/><path d="M12 9.4S11 5.6 8.6 5.6a1.9 1.9 0 0 0 0 3.8zM12 9.4s1-3.8 3.4-3.8a1.9 1.9 0 0 1 0 3.8z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19.6c.4-3.1 2.8-4.8 5.6-4.8s5.2 1.7 5.6 4.8"/><circle cx="17" cy="9.4" r="2.4"/><path d="M16.7 14.9c2.3.3 3.8 1.8 4.1 4.2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 10.8 12 3.6l8.2 7.2"/><path d="M6 10v10.4h12V10"/><path d="M10 20.4v-5.6h4v5.6"/><circle cx="19" cy="4.6" r="1.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21.9v-8h2.7l.4-3.1h-3.1V8.7c0-.9.25-1.52 1.55-1.52l1.65-.01V4.4c-.29-.04-1.27-.13-2.4-.13-2.38 0-4 1.45-4 4.11v2.4H7.7v3.1h2.7v8z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr solid" id="hdr">
+  <div class="container hdr-in">
+    <a class="logo" href="#home" data-nav="home" aria-label="Belle's Pantry — Home">
+      <img id="logoImg" src="https://i.postimg.cc/h4TzcsXy/logo-removebg-preview.png" alt="Belle's Pantry logo" >
+      <span class="logo-word">Belle's Pantry</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="#home" data-nav="home">Home</a>
+      <a class="nav-link" href="#about" data-nav="about">About Us</a>
+      <a class="nav-link" href="#services" data-nav="services">Services &amp; Offerings</a>
+      <a class="nav-link" href="#faq" data-nav="faq">FAQ / News</a>
+      <a class="nav-link" href="#contact" data-nav="contact">Contact Us</a>
+    </nav>
+    <a class="btn btn-sm hdr-cta" href="#services" data-nav="services" style="background: var(--sage-deep)">Explore Offerings</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <div class="d-head">
+    <img src="https://i.postimg.cc/h4TzcsXy/logo-removebg-preview.png" alt="Belle's Pantry logo" >
+    <button class="d-close" id="dClose" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="d-nav">
+    <a class="d-link" href="#home" data-nav="home"><small>01</small>Home</a>
+    <a class="d-link" href="#about" data-nav="about"><small>02</small>About Us</a>
+    <a class="d-link" href="#services" data-nav="services"><small>03</small>Services &amp; Offerings</a>
+    <a class="d-link" href="#faq" data-nav="faq"><small>04</small>FAQ / News</a>
+    <a class="d-link" href="#contact" data-nav="contact"><small>05</small>Contact Us</a>
+  </nav>
+  <div class="d-foot">
+    <a class="btn btn-solid" href="#services" data-nav="services" style="background: var(--sage-deep);">Explore Offerings <svg><use href="#i-arrow"/></svg></a>
+    <p class="d-note">Southern culinary items &amp; gifts — Lafayette, Louisiana</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main id="app">
+
+<!-- ================================================== HOME ================================================== -->
+<section class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero hero-home" id="homeHero">
+    <div class="hero-media"><img class="parallax" src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1900&q=80" alt="Rustic table of fresh culinary ingredients" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bphome/1900/1200'"></div>
+    <div class="hero-core">
+      <p class="hero-kicker rv in">Lafayette · Louisiana</p>
+      <h1 class="hero-title rv in" style="--d:.1s">Southern Flavor,<br><em>Beautifully Curated.</em></h1>
+      <p class="hero-sub rv in" style="--d:.2s">Culinary items &amp; gifts gathered with Southern care — from our pantry in the heart of Acadiana to your table.</p>
+      <div class="hero-cta rv in" style="--d:.3s">
+        <a class="btn btn-cream" href="#services" data-nav="services">Explore Offerings <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-cream" href="#about" data-nav="about">Our Story</a>
+      </div>
+    </div>
+    <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="sealArc" d="M60 60 m -44 0 a 44 44 0 1 1 88 0 a 44 44 0 1 1 -88 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(238,229,206,.45)" stroke-width="1"/>
+        <text><textPath href="#sealArc">LAFAYETTE · LOUISIANA · CULINARY ITEMS &amp; GIFTS ·</textPath></text>
+      </svg>
+      <span class="seal-c">BP</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="sec">
+    <div class="container intro-grid">
+      <div class="collage rv">
+        <div class="collage-main rv-media rv">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80" alt="Warm, elegant Southern kitchen" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpint1/1000/1150'">
+        </div>
+        <div class="collage-sub rv" style="--d:.2s">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLl11xDi8Q08Sig3dc4iReV0pcznt5cDQ_gp832Apv4F3aZCybhKwCpv0&s=10?auto=format&fit=crop&w=700&q=80" alt="Golden honey jar from the pantry" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpint2/700/740'">
+        </div>
+        <span class="collage-badge"><i></i>Est. in Lafayette</span>
+      </div>
+      <div class="intro-copy rv" style="--d:.15s">
+        <p class="kicker">Our Pantry</p>
+        <h2 class="h2">A Little Louisiana, <em>Wrapped with Care</em></h2>
+        <p class="lead">Belle's Pantry is a Southern Louisiana culinary &amp; gift brand from the heart of Lafayette. We gather pantry goods and thoughtfully curated gifts that carry the warmth of a Louisiana table — for hosts, for loved ones, and for you.</p>
+        <p class="intro-sign">— with Southern hospitality,<small>The Belle's Pantry Family</small></p>
+        <a class="tlink" href="#about" data-nav="about">Read Our Story <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED OFFERINGS -->
+  <div class="sec" style="background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">What We Offer</p><h2 class="h2">Featured at the <em>Pantry</em></h2></div>
+        <span class="note">A taste of what's inside</span>
+      </div>
+      <div class="cards-3">
+        <article class="card rv">
+          <div class="card-media rv-media"><img src="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1500w,f_auto,q_auto:best/streams/2014/May/140501/2D274905752278-pantry-636.jpg?auto=format&fit=crop&w=800&q=80" alt="Jars of seasonings and spices" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpc1/800/680'"></div>
+          <div class="card-body">
+            <p class="card-cat">Culinary Items</p>
+            <h3 class="card-title">The Culinary Shelf</h3>
+            <p class="card-text">Pantry staples, seasonings and specialty foods with true Southern character — the kind of things we keep on our own shelves.</p>
+            <a class="tlink card-link" href="#services" data-nav="services">Learn More <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv" style="--d:.15s">
+          <div class="card-media rv-media"><img src="https://www.remodelista.com/wp-content/uploads/2017/12/christmas-gift-wrapping-bellocchio-1-1536x1066.jpg?auto=format&fit=crop&w=800&q=80" alt="Hand-wrapped gift box with ribbon" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpc2/800/680'"></div>
+          <div class="card-body">
+            <p class="card-cat">Curated Gifts</p>
+            <h3 class="card-title">Gift Collections</h3>
+            <p class="card-text">Thoughtfully composed gift boxes for every occasion — hand-packed, wrapped and finished with a personal touch.</p>
+            <a class="tlink card-link" href="#services" data-nav="services">Learn More <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv" style="--d:.3s">
+          <div class="card-media rv-media"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Beautifully plated Southern dish" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpc3/800/680'"></div>
+          <div class="card-body">
+            <p class="card-cat">Seasonal &amp; Local</p>
+            <h3 class="card-title">Louisiana Favorites</h3>
+            <p class="card-text">A rotating edit of seasonal treats and hostess gifts, inspired by the harvests and holidays of the South.</p>
+            <a class="tlink card-link" href="#services" data-nav="services">Learn More <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="sec">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">Browse by Mood</p><h2 class="h2">Explore the <em>Pantry</em></h2></div>
+        <span class="note">Four ways to wander</span>
+      </div>
+      <div class="tiles-4">
+        <a class="tile rv" href="#services" data-nav="services" aria-label="The Culinary Shelf">
+          <img src="https://www.ulamart.com/blog/wp-content/uploads/2026/02/ulamart-blog-4.png?auto=format&fit=crop&w=800&q=80" alt="Fresh vegetables and pantry goods" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpt1/800/1000'">
+          <span class="tile-plate"><span class="tile-num">01</span><span class="tile-name">The Culinary Shelf</span></span>
+        </a>
+        <a class="tile rv" href="#services" data-nav="services" style="--d:.12s" aria-label="Gift Collections">
+          <img src="https://img.myshopline.com/image/store/2001474996/1660875580868/7c28a0206d8448149b13a385e5980353.jpeg?w=1783&h=1337?auto=format&fit=crop&w=800&q=80" alt="Gift wrapping with twine and ribbon" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpt2/800/1000'">
+          <span class="tile-plate"><span class="tile-num">02</span><span class="tile-name">Gift Collections</span></span>
+        </a>
+        <a class="tile rv" href="#services" data-nav="services" style="--d:.24s" aria-label="Louisiana Made">
+          <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=800&q=80" alt="Aromatic Louisiana spices" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpt3/800/1000'">
+          <span class="tile-plate"><span class="tile-num">03</span><span class="tile-name">Louisiana Made</span></span>
+        </a>
+        <a class="tile rv" href="#services" data-nav="services" style="--d:.36s" aria-label="Holiday and Seasonal">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80" alt="Gathering-worthy seasonal dish" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpt4/800/1000'">
+          <span class="tile-plate"><span class="tile-num">04</span><span class="tile-name">Holiday &amp; Seasonal</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSPIRATION BAND -->
+  <div class="band">
+    <div class="hero-media"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1900&q=80" alt="Golden light through Southern trees" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpband/1900/1100'"></div>
+    <div class="band-in">
+      <div class="orn rv"><span class="dia"></span></div>
+      <p class="band-quote rv" style="--d:.12s">Rooted in Acadiana. Inspired by the table.</p>
+      <span class="band-cite rv" style="--d:.24s">From bayou country to your kitchen</span>
+    </div>
+  </div>
+
+  <!-- VISUAL HIGHLIGHTS -->
+  <div class="sec">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">From the Pantry</p><h2 class="h2">A Visual <em>Taste</em></h2></div>
+        <span class="note">Moments we love</span>
+      </div>
+      <div class="gallery">
+        <figure class="g-item g-a rv" data-lightbox data-cap="The Southern Table"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80" alt="Elegantly set dining table" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpg1/1100/700'"><figcaption class="g-cap">The Southern Table</figcaption></figure>
+        <figure class="g-item g-b rv" style="--d:.1s" data-lightbox data-cap="Slow Mornings"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="A quiet morning coffee" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpg2/900/700'"><figcaption class="g-cap">Slow Mornings</figcaption></figure>
+        <figure class="g-item g-c rv" data-lightbox data-cap="Fresh from the Pantry"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80" alt="Freshly prepared food bowl" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpg3/900/700'"><figcaption class="g-cap">Fresh from the Pantry</figcaption></figure>
+        <figure class="g-item g-d rv" style="--d:.1s" data-lightbox data-cap="Louisiana Roots"><img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1100&q=80" alt="Sunlit Southern woodland" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpg4/1100/700'"><figcaption class="g-cap">Louisiana Roots</figcaption></figure>
+      </div>
+      <p class="g-hint rv">Tap any image to look a little closer</p>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="sec" style="background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head rv" style="flex-direction:column;align-items:center;text-align:center;gap:.6rem">
+        <p class="kicker center">Why Belle's Pantry</p>
+        <h2 class="h2">The Way We <em>Do Things</em></h2>
+      </div>
+      <div class="values">
+        <div class="value rv">
+          <span class="vicon"><svg><use href="#i-heart"/></svg></span>
+          <h3>Handcrafted Warmth</h3>
+          <p>Every item is chosen and packed by hand, with the care of a family kitchen.</p>
+        </div>
+        <div class="value rv" style="--d:.15s">
+          <span class="vicon"><svg><use href="#i-house"/></svg></span>
+          <h3>Southern Hospitality</h3>
+          <p>Service that feels like a front-porch welcome — unhurried, genuine, gracious.</p>
+        </div>
+        <div class="value rv" style="--d:.3s">
+          <span class="vicon"><svg><use href="#i-diamond"/></svg></span>
+          <h3>Quietly Curated</h3>
+          <p>A considered edit of culinary goods and gifts — never cluttered, always useful.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="container">
+      <div class="orn rv"><span class="dia"></span></div>
+      <h2 class="rv" style="--d:.1s">Share a Taste of <em>the South</em></h2>
+      <p class="rv" style="--d:.2s">Let us help you find the perfect culinary gift — or a little something special for your own pantry.</p>
+      <div class="cta-row rv" style="--d:.3s">
+        <a class="btn btn-cream" href="#contact" data-nav="contact">Contact Us <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-cream" href="#services" data-nav="services">Explore Offerings</a>
+      </div>
+      <a class="cta-tel rv" style="--d:.4s" href="tel:+13375550150">or call (337) 555-0150</a>
+    </div>
+  </div>
+
+  <!-- CONTACT / LOCATION -->
+  <div class="sec">
+    <div class="container loc-grid">
+      <div class="loc-info rv">
+        <p class="kicker">Find Us</p>
+        <h2 class="h2">Visit or <em>Get in Touch</em></h2>
+        <div style="margin-top:2rem">
+          <div class="loc-row">
+            <span class="loc-ic"><svg><use href="#i-pin"/></svg></span>
+            <div><h4>Location</h4><p>Lafayette, Louisiana — in the heart of Acadiana</p></div>
+          </div>
+          <div class="loc-row">
+            <span class="loc-ic"><svg><use href="#i-phone"/></svg></span>
+            <div><h4>Call</h4><p><a href="tel:+13375550150">(337) 555-0150</a></p></div>
+          </div>
+          <div class="loc-row">
+            <span class="loc-ic"><svg><use href="#i-mail"/></svg></span>
+            <div><h4>Write</h4><p><a href="mailto:hello@bellespantry.com">hello@bellespantry.com</a></p></div>
+          </div>
+          <div class="loc-row">
+            <span class="loc-ic"><svg><use href="#i-clock"/></svg></span>
+            <div><h4>Updates</h4><p>Hours &amp; event news are shared on our Facebook page</p></div>
+          </div>
+        </div>
+        <div class="loc-cta">
+          <a class="btn btn-solid" href="#contact" data-nav="contact">Contact Us <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-sm" style="border:1px solid var(--line);color:var(--brown)" href="https://www.facebook.com/" target="_blank" rel="noopener">Follow Along</a>
+        </div>
+      </div>
+      <div class="rv" style="--d:.15s">
+        <div class="map-frame map-sm">
+          <iframe title="Map of Lafayette, Louisiana" src="https://maps.google.com/maps?q=Lafayette,+Louisiana&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="map-cap">Map · Lafayette, Louisiana</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================== ABOUT ================================================== -->
+<section class="page" id="page-about">
+
+  <div class="hero page-hero">
+    <div class="hero-media"><img class="parallax" src="https://www.foodandwine.com/thmb/xUjbvNCn_4s3sNPwC9iR3tbqx4g=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/A-Culinary-Guide-to-Lafayette-Louisiana-FT-BLOG0924-Olde-Tyme-Grocery-02-fe66409ecc0c422eb1895247625dcbb8.jpeg?auto=format&fit=crop&w=1900&q=80" alt="Quiet Southern woodland road" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpabhero/1900/1100'"></div>
+    <div class="ph-core">
+      <p class="ph-kicker rv in">About Us</p>
+      <h1 class="ph-title rv in" style="--d:.1s">Our <em>Story</em></h1>
+      <p class="ph-sub rv in" style="--d:.2s">Rooted in Lafayette, flavored by all of Louisiana.</p>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="sec">
+    <div class="container story-grid">
+      <div class="story-copy rv">
+        <p class="kicker">Lafayette, Louisiana</p>
+        <h2 class="h2" style="margin-bottom:1.8rem">Born Around a <em>Louisiana Table</em></h2>
+        <p class="dropcap">Belle's Pantry began around a Louisiana table — the kind where conversations run long, seconds are insisted upon, and nobody leaves hungry. From our home in Lafayette, we set out to share that feeling with others.</p>
+        <p>Ours is a story of roots: cypress knees and camellias, gumbo on Sundays, and grandmothers who measured everything by heart. It's the heritage of Acadiana — resourceful, generous, and proud — and it shapes everything we put on our shelves.</p>
+        <p>Today, we curate culinary items and gifts that honor the seasons, the harvest, and the hospitality of the South. Simple things, chosen well — and always shared beautifully.</p>
+        <a class="tlink" href="#services" data-nav="services" style="margin-top:1.2rem">See What We Offer <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="collage rv" style="--d:.15s">
+        <div class="collage-main rv-media rv">
+          <img src="https://assets.bonappetit.com/photos/57bf2e48a184a3c9209db489/master/w_1600%2Cc_limit/Reve_Facebook_8512_1002928469769560_306158062222348369_n.jpg?auto=format&fit=crop&w=1000&q=80" alt="Quiet morning on the bayou" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpab1/1000/1150'">
+        </div>
+        <div class="collage-sub rv" style="--d:.2s">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOEuR9kyDgSvM14dlkG66qbtFKNTCtKMCwGlBGF5cL5xJxbCaqA20TlLA&s=10?auto=format&fit=crop&w=700&q=80" alt="Fresh-baked bread" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpab2/700/740'">
+        </div>
+        <span class="collage-badge"><i></i>Acadiana at Heart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-cream">
+    <div class="container">
+      <div class="orn rv"><span class="dia"></span></div>
+      <blockquote class="rv" style="--d:.12s">"We believe the best gifts taste like home."</blockquote>
+      <cite class="rv" style="--d:.22s">The Belle's Pantry Mission</cite>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="sec">
+    <div class="container">
+      <div class="sec-head rv" style="flex-direction:column;align-items:center;text-align:center;gap:.6rem">
+        <p class="kicker center">What We Hold Dear</p>
+        <h2 class="h2">Our <em>Values</em></h2>
+      </div>
+      <div class="vals-grid">
+        <div class="value rv">
+          <span class="vicon"><svg><use href="#i-tree"/></svg></span>
+          <h3>Heritage</h3>
+          <p>Louisiana roots run deep in everything we choose — flavor, craft and story alike.</p>
+        </div>
+        <div class="value rv" style="--d:.12s">
+          <span class="vicon"><svg><use href="#i-cup"/></svg></span>
+          <h3>Hospitality</h3>
+          <p>Every guest is greeted like family, and every gift is packed like it matters.</p>
+        </div>
+        <div class="value rv" style="--d:.24s">
+          <span class="vicon"><svg><use href="#i-gift"/></svg></span>
+          <h3>Craft</h3>
+          <p>Hand-selected, hand-wrapped, hand-finished — the little details done well.</p>
+        </div>
+        <div class="value rv" style="--d:.36s">
+          <span class="vicon"><svg><use href="#i-people"/></svg></span>
+          <h3>Community</h3>
+          <p>Proudly local, proudly Louisianan — we celebrate the people of Acadiana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE STORY -->
+  <div class="sec" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">Life at the Pantry</p><h2 class="h2">Told in <em>Pictures</em></h2></div>
+        <span class="note">The land, the table, the ritual</span>
+      </div>
+      <div class="trip">
+        <figure class="rv"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhpU3r82KdgekWMDHcLFxEb3YT1hiksV8WzNaBy9xbch4jNBsXFuL5vrCYgX76jM7x4ILYZp1vBofnal3mgRkq-0sfoimoyycVjbfooGgvIhnNScbNLVRn2zBMTFnWv6h7Nnn1EytFFO-S/s1600/Kitchen-butlers-pantry-apple-green-by-Albertsson-Hansen-Arch_MidwestHm-3-07-775x1024.jpg?auto=format&fit=crop&w=800&q=80" alt="Green Louisiana landscape" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bptri1/800/900'"><figcaption>The Land</figcaption></figure>
+        <figure class="rv" style="--d:.15s"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80" alt="A dish prepared with care" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bptri2/800/900'"><figcaption>The Table</figcaption></figure>
+        <figure class="rv" style="--d:.3s"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="A quiet coffee ritual" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bptri3/800/900'"><figcaption>The Ritual</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="container">
+      <div class="orn rv"><span class="dia"></span></div>
+      <h2 class="rv" style="--d:.1s">Come Get to <em>Know Us</em></h2>
+      <p class="rv" style="--d:.2s">Browse our offerings, ask a question, or simply say hello — we'd love to meet you.</p>
+      <div class="cta-row rv" style="--d:.3s">
+        <a class="btn btn-cream" href="#services" data-nav="services">Explore Offerings <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-cream" href="#contact" data-nav="contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================== SERVICES ================================================== -->
+<section class="page" id="page-services">
+
+  <div class="hero page-hero">
+    <div class="hero-media"><img class="parallax" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=88" alt="Elegant Southern dining setting" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpsvhero/1900/1100'"></div>
+    <div class="ph-core">
+      <p class="ph-kicker rv in">Services &amp; Offerings</p>
+      <h1 class="ph-title rv in" style="--d:.1s">Curated for <em>Every Table</em></h1>
+      <p class="ph-sub rv in" style="--d:.2s">Culinary items, gifts and personal service — from our pantry to yours.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="container">
+
+      <div class="offers">
+
+        <div class="offer rv">
+          <div class="offer-media">
+            <span class="offer-num">01</span>
+            <div class="im rv-media rv"><img src="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1500w,f_auto,q_auto:best/streams/2014/May/140501/2D274905752278-pantry-636.jpg?auto=format&fit=crop&w=1000&q=80" alt="Shelf of curated spices and seasonings" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpsv1/1000/830'"></div>
+          </div>
+          <div class="offer-copy">
+            <p class="kicker">Culinary Items</p>
+            <h3>The <em>Culinary Shelf</em></h3>
+            <p>Seasonings, preserves, specialty foods and everyday pantry staples with Southern character — the kind of things we keep on our own shelves at home.</p>
+            <ul class="offer-list">
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Small-batch &amp; specialty selections</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Everyday pantry essentials</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Louisiana-inspired flavors</li>
+            </ul>
+            <a class="tlink" href="#contact" data-nav="contact">Inquire Within <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="offer rv">
+          <div class="offer-media">
+            <span class="offer-num">02</span>
+            <div class="im rv-media rv"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=80" alt="Curated gift box with ribbon detail" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpsv2/1000/830'"></div>
+          </div>
+          <div class="offer-copy">
+            <p class="kicker">Curated Gifts</p>
+            <h3>Gift <em>Collections</em></h3>
+            <p>Thoughtfully composed gift boxes for birthdays, thank-yous, new homes and just-because — each one hand-packed and beautifully wrapped before it leaves the pantry.</p>
+            <ul class="offer-list">
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Occasion-ready gift boxes</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Custom sizes &amp; selections</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Signature wrapping &amp; finishing touches</li>
+            </ul>
+            <a class="tlink" href="#contact" data-nav="contact">Plan a Gift <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="offer rv">
+          <div class="offer-media">
+            <span class="offer-num">03</span>
+            <div class="im rv-media rv"><img src="https://img.myshopline.com/image/store/2001474996/1660875580868/2ad4d74dc92344d08c437669df9189bf.jpeg?w=1280&h=960?auto=format&fit=crop&w=1000&q=80" alt="Carefully wrapped gifts with twine" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpsv3/1000/830'"></div>
+          </div>
+          <div class="offer-copy">
+            <p class="kicker">Bespoke Service</p>
+            <h3>Custom &amp; <em>Corporate Gifting</em></h3>
+            <p>Personal and professional gifting, tailored to your recipients, your occasion and your wishes — with concierge-style guidance from first idea to final ribbon.</p>
+            <ul class="offer-list">
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Personalized &amp; branded options</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>Volume &amp; event gifting</li>
+              <li><span class="ck"><svg><use href="#i-check"/></svg></span>One-on-one curation help</li>
+            </ul>
+            <a class="tlink" href="#contact" data-nav="contact">Start a Conversation <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDITIONAL -->
+  <div class="sec" style="background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">And More</p><h2 class="h2">A Few <em>Extras</em></h2></div>
+        <span class="note">The finishing touches</span>
+      </div>
+      <div class="mini-cards">
+        <article class="card rv">
+          <div class="card-media rv-media"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80" alt="Seasonal morning table" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpm1/800/620'"></div>
+          <div class="card-body">
+            <p class="card-cat">Seasonal</p>
+            <h3 class="card-title">Seasonal Specialties</h3>
+            <p class="card-text">A rotating edit for holidays and hostess moments, refreshed as the Southern seasons turn.</p>
+            <a class="tlink card-link" href="#contact" data-nav="contact">Ask What's In <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv" style="--d:.15s">
+          <div class="card-media rv-media"><img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=800&q=80" alt="Aromatic spices for the kitchen" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpm2/800/620'"></div>
+          <div class="card-body">
+            <p class="card-cat">Details</p>
+            <h3 class="card-title">Wrapping &amp; Details</h3>
+            <p class="card-text">Signature paper, ribbon and a hand-written touch — because presentation is part of the gift.</p>
+            <a class="tlink card-link" href="#contact" data-nav="contact">Learn More <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card rv" style="--d:.3s">
+          <div class="card-media rv-media"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Charming boutique shelves" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpm3/800/620'"></div>
+          <div class="card-body">
+            <p class="card-cat">Local</p>
+            <h3 class="card-title">Visit in Lafayette</h3>
+            <p class="card-text">Local to Acadiana? Come browse the pantry in person — we'd love to see you.</p>
+            <a class="tlink card-link" href="#contact" data-nav="contact">Plan Your Visit <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="container">
+      <div class="orn rv"><span class="dia"></span></div>
+      <h2 class="rv" style="--d:.1s">Looking for Something <em>Specific?</em></h2>
+      <p class="rv" style="--d:.2s">Tell us the occasion and the person — we'll help you compose a gift they'll remember.</p>
+      <div class="cta-row rv" style="--d:.3s">
+        <a class="btn btn-cream" href="#contact" data-nav="contact">Contact Us <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================== FAQ / NEWS ================================================== -->
+<section class="page" id="page-faq">
+
+  <div class="hero page-hero">
+    <div class="hero-media"><img class="parallax" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1900&q=80" alt="Pantry shelves filled with jars" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpfqhero/1900/1100'"></div>
+    <div class="ph-core">
+      <p class="ph-kicker rv in">FAQ &amp; News</p>
+      <h1 class="ph-title rv in" style="--d:.1s">Questions &amp; <em>Updates</em></h1>
+      <p class="ph-sub rv in" style="--d:.2s">Everything you need to know, plus the latest from the pantry.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="sec">
+    <div class="container faq-wrap">
+      <div>
+        <p class="kicker rv">Good to Know</p>
+        <h2 class="h2 rv" style="margin-bottom:2.4rem">Frequently <em>Asked</em></h2>
+        <div class="faq-list rv" style="--d:.1s">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Where is Belle's Pantry located?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>We're based in Lafayette, Louisiana — in the heart of Acadiana. See our Contact page for details and a map, or follow us on Facebook for where to find us next.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Do you offer gift wrapping?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Yes — wrapping is part of the experience. Gifts are hand-packed and finished with our signature paper, ribbon, and a hand-written note.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Can I create a custom gift box?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Absolutely. Tell us the occasion, the recipient, and a few of their favorites — and we'll compose something one-of-a-kind together.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Do you offer corporate or event gifting?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>We do. From small client thank-yous to larger event gifting, we'll tailor selections to your needs. Reach out through our Contact page to get started.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Do you ship?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Many of our items can be shipped within the United States. For details on specific items and rates, contact us and we'll be happy to help.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>How can I stay updated on new arrivals?</span><span class="faq-icon"><svg><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Follow us on Facebook for the newest arrivals, seasonal gift ideas, and a behind-the-scenes look at the pantry.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="faq-side rv" style="--d:.2s">
+        <div class="im rv-media rv"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80" alt="Bowls of fresh, colorful food" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpfqside/900/1040'"></div>
+        <div class="chip">
+          <p>Still curious? Write to us — we love a good question.</p>
+          <a class="tlink" href="#contact" data-nav="contact" style="margin-top:1rem">Contact Us <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="sec" style="background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head rv">
+        <div><p class="kicker">Latest from the Pantry</p><h2 class="h2">News &amp; <em>Notes</em></h2></div>
+        <span class="note">Fresh from our shelves</span>
+      </div>
+      <div class="news-grid">
+        <article class="card news-card rv">
+          <div class="card-media rv-media">
+            <span class="news-tag">Pantry Notes</span>
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Seasonal culinary finds" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpn1/800/620'">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">New Arrivals on the Shelf</h3>
+            <p class="card-text">Our shelves are refreshed with seasonal culinary finds and small-batch favorites — follow along for first looks.</p>
+            <a class="tlink card-link" href="https://www.facebook.com/" target="_blank" rel="noopener">Follow on Facebook <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card news-card rv" style="--d:.15s">
+          <div class="card-media rv-media">
+            <span class="news-tag">Gift Guide</span>
+            <img src="https://www.remodelista.com/wp-content/uploads/2017/12/christmas-gift-wrapping-bellocchio-1-1536x1066.jpg?auto=format&fit=crop&w=800&q=80" alt="Wrapped gift with kraft paper and ribbon" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpn2/800/620'">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Gifting, Made Simple</h3>
+            <p class="card-text">From a single treasure to a full gift box, we help you give something memorable — wrapped, ribboned, and ready.</p>
+            <a class="tlink card-link" href="#services" data-nav="services">Explore Offerings <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="card news-card rv" style="--d:.3s">
+          <div class="card-media rv-media">
+            <span class="news-tag">Visit Us</span>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLl11xDi8Q08Sig3dc4iReV0pcznt5cDQ_gp832Apv4F3aZCybhKwCpv0&s=10?auto=format&fit=crop&w=800&q=80" alt="Peaceful Louisiana waters" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpn3/800/620'">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Come See Us in Lafayette</h3>
+            <p class="card-text">Local to Acadiana? Browse the pantry in person — find our location and map on the Contact page.</p>
+            <a class="tlink card-link" href="#contact" data-nav="contact">Contact Us <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================== CONTACT ================================================== -->
+<section class="page" id="page-contact">
+
+  <div class="hero page-hero">
+    <div class="hero-media"><img class="parallax" src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1900&q=80" alt="Warm breakfast table setting" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bpcthero/1900/1100'"></div>
+    <div class="ph-core">
+      <p class="ph-kicker rv in">Contact Us</p>
+      <h1 class="ph-title rv in" style="--d:.1s">Let's <em>Talk</em></h1>
+      <p class="ph-sub rv in" style="--d:.2s">Questions, custom gifts, or a simple hello — we'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="container contact-grid">
+      <div>
+        <p class="kicker rv">Send a Message</p>
+        <h2 class="h2 rv" style="margin-bottom:2.2rem">We'll Handle It <em>with Care</em></h2>
+        <form class="cform rv" id="cform" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="fn">First Name</label><input id="fn" name="firstname" type="text" placeholder="Amelia" required></div>
+            <div class="field"><label for="ln">Last Name</label><input id="ln" name="lastname" type="text" placeholder="Thibodeaux" required></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="ph">Phone <span style="color:var(--ink-faint);text-transform:none;letter-spacing:.05em">(optional)</span></label><input id="ph" name="phone" type="tel" placeholder="(337) 555-0000"></div>
+          </div>
+          <div class="field">
+            <label for="sb">Subject</label>
+            <select id="sb" name="subject" required>
+              <option value="" selected disabled>Choose a topic…</option>
+              <option>General Question</option>
+              <option>Custom Gift Order</option>
+              <option>Corporate &amp; Event Gifting</option>
+              <option>Press &amp; Partnerships</option>
+              <option>Just Saying Hello</option>
+            </select>
+          </div>
+          <div class="field"><label for="ms">Message</label><textarea id="ms" name="message" placeholder="Tell us a little about what you're looking for…" required></textarea></div>
+          <p class="f-note">We typically reply within one business day.</p>
+          <button class="btn btn-solid" type="submit" style="width:100%">Send Message <svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="cform form-ok" id="formOk" aria-live="polite">
+          <span class="ok-ic"><svg><use href="#i-check"/></svg></span>
+          <h3>Thank You!</h3>
+          <p>Your message is on its way to the pantry. We'll be in touch shortly — with Southern speed and care.</p>
+          <button class="tlink" id="sendAnother" type="button">Send Another Message</button>
+        </div>
+      </div>
+
+      <aside class="c-side">
+        <div class="info-card rv">
+          <span class="loc-ic"><svg><use href="#i-pin"/></svg></span>
+          <div><h4>Visit</h4><p>Lafayette, Louisiana<br>Heart of Acadiana</p></div>
+        </div>
+        <div class="info-card rv" style="--d:.1s">
+          <span class="loc-ic"><svg><use href="#i-phone"/></svg></span>
+          <div><h4>Call</h4><p><a href="tel:+13375550150">(337) 555-0150</a></p></div>
+        </div>
+        <div class="info-card rv" style="--d:.2s">
+          <span class="loc-ic"><svg><use href="#i-mail"/></svg></span>
+          <div><h4>Write</h4><p><a href="mailto:hello@bellespantry.com">hello@bellespantry.com</a></p></div>
+        </div>
+        <div class="info-card rv" style="--d:.3s">
+          <span class="loc-ic"><svg><use href="#i-clock"/></svg></span>
+          <div><h4>Hours</h4><p>Shared seasonally on our Facebook page — call ahead for a visit.</p></div>
+        </div>
+        <div class="rv" style="--d:.35s">
+          <div class="socials">
+            <a class="soc" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Belle's Pantry on Facebook"><svg><use href="#i-fb"/></svg></a>
+            <a class="soc" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Belle's Pantry on Instagram"><svg><use href="#i-ig"/></svg></a>
+          </div>
+          <p class="soc-note" style="margin-top:1.1rem">Follow along for new arrivals &amp; pantry news.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="sec" style="padding-top:0">
+    <div class="container">
+      <div class="map-frame map-lg rv">
+        <iframe title="Map of Lafayette, Louisiana" src="https://maps.google.com/maps?q=Lafayette,+Louisiana&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <p class="map-cap rv">Find Us · Lafayette, Louisiana — Acadiana</p>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <div class="f-logo">
+          <img src="https://i.postimg.cc/h4TzcsXy/logo-removebg-preview.png" alt="Belle's Pantry logo" >
+        </div>
+        <p class="f-desc">Southern Louisiana culinary items &amp; gifts — curated with care in Lafayette and shared with hospitality.</p>
+        <div class="socials">
+          <a class="soc" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a class="soc" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#about" data-nav="about">About Us</a></li>
+          <li><a href="#services" data-nav="services">Services &amp; Offerings</a></li>
+          <li><a href="#faq" data-nav="faq">FAQ / News</a></li>
+          <li><a href="#contact" data-nav="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <ul class="f-contact" style="display:flex;flex-direction:column;gap:.9rem;list-style:none">
+          <li><svg><use href="#i-pin"/></svg><span>Lafayette, Louisiana</span></li>
+          <li><svg><use href="#i-phone"/></svg><a href="tel:+13375550150">(337) 555-0150</a></li>
+          <li><svg><use href="#i-mail"/></svg><a href="mailto:hello@bellespantry.com">hello@bellespantry.com</a></li>
+        </ul>
+      </div>
+      <div class="f-cta">
+        <p>Planning the perfect gift? We're ready when you are.</p>
+        <a class="btn btn-cream btn-sm" href="#contact" data-nav="contact">Contact Us <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>© <span id="yr">2026</span> Belle's Pantry · Lafayette, Louisiana · Southern Culinary Items &amp; Gifts. All rights reserved. Developed by Zannatul.</p>
+      <nav class="mini-nav" aria-label="Footer">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#services" data-nav="services">Offerings</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<button class="toTop" id="toTop" aria-label="Back to top"><svg><use href="#i-arrow"/></svg></button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <figure><img class="lb-img" id="lbImg" src="" alt=""><figcaption class="lb-cap" id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+(function(){
+'use strict';
+const pages=['home','about','services','faq','contact'];
+const titles={
+  home:"Belle's Pantry | Southern Culinary Items & Gifts — Lafayette, Louisiana",
+  about:"Our Story — Belle's Pantry",
+  services:"Services & Offerings — Belle's Pantry",
+  faq:"FAQ & News — Belle's Pantry",
+  contact:"Contact Us — Belle's Pantry"
+};
+let current=null;
+const hdr=document.getElementById('hdr');
+const burger=document.getElementById('burger');
+const drawer=document.getElementById('drawer');
+const scrim=document.getElementById('scrim');
+const toTop=document.getElementById('toTop');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Page routing ---------- */
+function show(id,instant){
+  if(!pages.includes(id))id='home';
+  current=id;
+  pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('active',p===id));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===id));
+  document.title=titles[id];
+  const html=document.documentElement,prev=html.style.scrollBehavior;
+  html.style.scrollBehavior='auto';window.scrollTo(0,0);html.style.scrollBehavior=prev;
+  updateHdr();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-nav]');
+  if(!a)return;
+  e.preventDefault();
+  const t=a.dataset.nav;
+  closeNav();
+  if(t===current){smoothTop();if(location.hash!=='#'+t)location.hash=t;return;}
+  location.hash=t;
+});
+window.addEventListener('hashchange',()=>{
+  const id=(location.hash||'#home').replace('#','');
+  if(id!==current)show(id);
+});
+
+/* ---------- Header states ---------- */
+function updateHdr(){
+  const y=window.scrollY;
+  const solid=(current!=='home')||y>80;
+  hdr.classList.toggle('solid',solid);
+}
+window.addEventListener('scroll',()=>{requestAnimationFrame(()=>{updateHdr();parallax();checkTop();});},{passive:true});
+window.addEventListener('resize',updateHdr,{passive:true});
+
+/* ---------- Mobile nav ---------- */
+function openNav(){
+  drawer.classList.add('open');scrim.classList.add('show');
+  document.body.classList.add('nav-open');document.body.style.overflow='hidden';
+  burger.setAttribute('aria-expanded','true');
+}
+function closeNav(){
+  drawer.classList.remove('open');scrim.classList.remove('show');
+  document.body.classList.remove('nav-open');document.body.style.overflow='';
+  burger.setAttribute('aria-expanded','false');
+}
+burger.addEventListener('click',()=>document.body.classList.contains('nav-open')?closeNav():openNav());
+document.getElementById('dClose').addEventListener('click',closeNav);
+scrim.addEventListener('click',closeNav);
+
+/* ---------- Smooth top ---------- */
+function smoothTop(){window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});}
+toTop.addEventListener('click',smoothTop);
+function checkTop(){toTop.classList.toggle('show',window.scrollY>650);}
+
+/* ---------- Reveal on scroll ---------- */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- Hero parallax ---------- */
+function parallax(){
+  if(reduceMotion)return;
+  document.querySelectorAll('.page.active .parallax').forEach(img=>{
+    const r=img.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight)return;
+    const p=Math.max(-1,Math.min(1,r.top/(window.innerHeight||1)));
+    img.style.transform='translate3d(0,'+(p*window.innerHeight*0.16).toFixed(1)+'px,0)';
+  });
+}
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{
+      i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!open){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  });
+});
+
+/* ---------- Lightbox ---------- */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('[data-lightbox]').forEach(fig=>{
+  fig.addEventListener('click',()=>{
+    const img=fig.querySelector('img');
+    lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=fig.dataset.cap||img.alt;
+    lb.classList.add('show');document.body.style.overflow='hidden';
+  });
+});
+function closeLb(){lb.classList.remove('show');document.body.style.overflow='';}
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-img'))closeLb();});
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeNav();}});
+
+/* ---------- Contact form ---------- */
+const form=document.getElementById('cform'),ok=document.getElementById('formOk');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.checkValidity()){
+    form.reportValidity();
+    const bad=form.querySelector(':invalid');
+    if(bad)bad.focus();
+    return;
+  }
+  const first=(document.getElementById('fn').value||'').trim().split(' ')[0];
+  ok.querySelector('h3').textContent=first?('Thank You, '+first+'!'):'Thank You!';
+  form.style.display='none';ok.classList.add('show');
+  ok.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});
+});
+document.getElementById('sendAnother').addEventListener('click',()=>{
+  form.reset();ok.classList.remove('show');form.style.display='';
+  form.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});
+});
+
+/* ---------- Init ---------- */
+document.getElementById('yr').textContent=new Date().getFullYear();
+const start=(location.hash||'#home').replace('#','');
+show(pages.includes(start)?start:'home',true);
+parallax();checkTop();
+})();
+</script>
+</body>
+</html>

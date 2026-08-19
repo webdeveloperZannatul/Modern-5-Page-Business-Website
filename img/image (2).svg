@@ -1,0 +1,5 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs><path id="sealArc" d="M60 60 m -44 0 a 44 44 0 1 1 88 0 a 44 44 0 1 1 -88 0"></path></defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(238,229,206,.45)" stroke-width="1"></circle>
+        <text><textPath href="#sealArc">LAFAYETTE · LOUISIANA · CULINARY ITEMS &amp; GIFTS ·</textPath></text>
+      </svg>
